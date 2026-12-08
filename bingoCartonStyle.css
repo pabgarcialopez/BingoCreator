@@ -1,0 +1,46 @@
+html {
+    font-family: "Saira Condensed", sans-serif;
+    font-weight: 500;
+}
+
+.bingo-carton {
+
+    break-inside: avoid;
+
+    margin: 10mm;
+    width: 132mm;
+    height: 59.7mm;
+    background-color: white;
+    border: 0.7mm solid #14305F;
+
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    
+    > div {
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-right: 0.3mm solid #00245b;
+        border-bottom: 0.3mm solid #00245b;
+        &:nth-child(9n)   { border-right: none; }
+        &:nth-child(n+19) { border-bottom: none; }
+
+        font-size: 11mm;
+
+        &.null {
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center top;
+
+            &.default {
+                background-position: center;
+                background-color: #204C94;
+                background-size: 90%;
+            }
+        }
+    }
+}
+
